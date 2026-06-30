@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Wedding of Lina & Yusuf</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@300;400;600&display=swap');
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #0b1a30;
+            color: #fff;
+            overflow-x: hidden;
+            text-align: center;
+        }
+
+        /* Background Motif Batik & Kebiru-biruan */
+        .bg-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(rgba(11, 26, 48, 0.85), rgba(11, 26, 48, 0.95)),
+                        url('https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=1964&auto=format&fit=crop') no-repeat center center fixed;
+            background-size: cover;
+            z-index: -2;
+        }
+
+        /* Kelopak Bunga / Gambar Bergerak Jatuh */
+        .flower-animation {
+            position: fixed;
+            top: -15%;
+            z-index: -1;
+            font-size: 24px;
+            animation: fall linear infinite;
+            opacity: 0.7;
+        }
+
+        @keyframes fall {
+            0% { top: -10%; transform: translateX(0) rotate(0deg); }
+            100% { top: 110%; transform: translateX(100px) rotate(360deg); }
+        }
+
+        /* Cover Section */
+        .cover {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+            animation: fadeIn 2s ease-in-out;
+        }
+
+        .title {
+            font-size: 1.2rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: #d4af37;
+            margin-bottom: 20px;
+        }
+
+        .names {
+            font-family: 'Great Vibes', cursive;
+            font-size: 3.5rem;
+            color: #ffffff;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            margin-bottom: 20px;
+            animation: pulse 3s infinite;
+        }
+
+        .date-badge {
+            background: rgba(212, 175, 55, 0.2);
+            border: 1px solid #d4af37;
+            padding: 10px 25px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            letter-spacing: 2px;
+            margin-bottom: 40px;
+        }
+
+        .btn-open {
+            background-color: #d4af37;
+            color: #0b1a30;
+            border: none;
+            padding: 12px 30px;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 30px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.4);
+            transition: all 0.3s ease;
+        }
+
+        .btn-open:hover {
+            transform: scale(1.05);
+            background-color: #fff;
+        }
+
+        /* Main Content (Hidden Initially for Surprise Effect) */
+        .main-content {
+            display: none;
+            padding: 60px 20px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .section {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 30px 20px;
+            margin-bottom: 40px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .mempelai-container {
+            margin-top: 20px;
+        }
+
+        .mempelai-name {
+            font-family: 'Great Vibes', cursive;
+            font-size: 2.5rem;
+            color: #d4af37;
+            margin-top: 15px;
+        }
+
+        .parents {
+            font-size: 0.9rem;
+            color: #ccc;
+            margin-top: 5px;
+            line-height: 1.5;
+        }
+
+        .event-title {
+            font-size: 1.3rem;
+            color: #d4af37;
+            font-weight: 600;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        /* Countdown Timer */
+        .countdown {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 20px;
+        }
+        .countdown-item {
+            background: rgba(212, 175, 55, 0.1);
+            padding: 10px;
+            border-radius: 8px;
+            width: 22%;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+        }
+        .countdown-num {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #d4af37;
+        }
+        .countdown-label {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+        }
+
+        /* Audio Control Button */
+        #music-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #d4af37;
+            color: #0b1a30;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            z-index: 100;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-overlay"></div>
+
+    <!-- Background Moving Elements (Falling Flowers) -->
+    <div class="flower-animation" style="left: 10%; animation-duration: 6s;">💙</div>
+    <div class="flower-animation" style="left: 30%; animation-duration: 9s; animation-delay: 2s;">🌸</div>
+    <div class="flower-animation" style="left: 50%; animation-duration: 7s; animation-delay: 1s;">💙</div>
+    <div class="flower-animation" style="left: 70%; animation-duration: 11s; animation-delay: 3s;">🌸</div>
+    <div class="flower-animation" style="left: 90%; animation-duration: 8s;">✨</div>
+
+    <!-- COVER SECTION -->
+    <div class="cover" id="cover">
+        <p class="title">The Wedding Of</p>
+        <h1 class="names">Lina & Yusuf</h1>
+        <div class="date-badge">25 . 07 . 2026</div>
+        <p style="margin-bottom: 20px; font-size: 0.9rem; color: #eee;">Kepada Yth. Bapak/Ibu/Saudara/i</p>
+        <h3 style="color: #d4af37; margin-bottom: 30px; font-size: 1.3rem;">Tamu Undangan Spesial</h3>
+        <button class="btn-open" onclick="openInvitation()">Buka Undangan</button>
+    </div>
+
+    <!-- MAIN CONTENT SECTION -->
+    <div class="main-content" id="mainContent">
+        
+        <!-- Mempelai -->
+        <div class="section">
+            <p style="font-style: italic; font-size: 0.9rem; margin-bottom: 20px;">
+                "Menautkan dua hati dalam janji suci ikatan pernikahan."
+            </p>
+            
+            <div class="mempelai-container">
+                <h2 class="mempelai-name">Lina Andari</h2>
+                <p class="parents">Putri dari Bp. Sarwi & Ibu Yamti<br>📍 Lukas Kalimaro</p>
+            </div>
+
+            <div style="font-family: 'Great Vibes', cursive; font-size: 2rem; margin: 20px 0; color: #d4af37;">&</div>
+
+            <div class="mempelai-container">
+                <h2 class="mempelai-name">M. Yusuf Ramadhon</h2>
+                <p class="parents">Putra dari Bp. Purwanto (Alm) & Ibu Masni<br>📍 Mijen Demak</p>
+            </div>
+        </div>
+
+        <!-- Detail Acara -->
+        <div class="section">
+            <div class="event-title">💍 Akad Nikah</div>
+            <p><strong>Sabtu, 25 Juli 2026</strong></p>
+            <p>Pukul: 08.00 WIB</p>
+            <p style="color: #ccc; margin-top: 5px;">Kediaman Mempelai Wanita</p>
+            
+            <hr style="border: 0; border-top: 1px solid rgba(212,175,55,0.3); margin: 20px 0;">
+
+            <div class="event-title">🎉 Resepsi Nikah</div>
+            <p><strong>Sabtu, 25 Juli 2026</strong></p>
+            <p>Pukul: 13.00 WIB - Selesai</p>
+            <p style="color: #ccc; margin-top: 5px;">Kediaman Mempelai Wanita</p>
+            
+            <hr style="border: 0; border-top: 1px solid rgba(212,175,55,0.3); margin: 20px 0;">
+            
+            <p><strong>🎵 Hiburan:</strong> Dangdut (Waktu: Siang)</p>
+        </div>
+
+        <!-- Countdown -->
+        <div class="section">
+            <div class="event-title">Menuju Hari Bahagia</div>
+            <div class="countdown">
+                <div class="countdown-item"><div class="countdown-num" id="days">00</div><div class="countdown-label">Hari</div></div>
+                <div class="countdown-item"><div class="countdown-num" id="hours">00</div><div class="countdown-label">Jam</div></div>
+                <div class="countdown-item"><div class="countdown-num" id="mins">00</div><div class="countdown-label">Menit</div></div>
+                <div class="countdown-item"><div class="countdown-num" id="secs">00</div><div class="countdown-label">Detik</div></div>
+            </div>
+        </div>
+
+        <p style="font-size: 0.8rem; color: #aaa; margin-top: 40px;">Kami yang berbahagia,<br><strong style="color:#d4af37;">Lina Andari & M. Yusuf Romadhon</strong></p>
+    </div>
+
+    <!-- Music Control Element (Instrumental Romance Background Placeholder) -->
+    <div id="music-btn" onclick="toggleMusic()">🎵</div>
+    <audio id="bg-music" loop src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"></audio>
+
+    <script>
+        function openInvitation() {
+            document.getElementById('cover').style.display = 'none';
+            var main = document.getElementById('mainContent');
+            main.style.display = 'block';
+            main.style.animation = 'fadeIn 1.5s ease-in-out';
+            
+            // Play Music
+            var music = document.getElementById('bg-music');
+            music.play().catch(function(error) {
+                console.log("Autoplay ditolak browser, musik bisa dinyalakan manual via tombol.");
+            });
+        }
+
+        function toggleMusic() {
+            var music = document.getElementById('bg-music');
+            var btn = document.getElementById('music-btn');
+            if (music.paused) {
+                music.play();
+                btn.innerHTML = "🎵";
+            } else {
+                music.pause();
+                btn.innerHTML = "🔇";
+            }
+        }
+
+        // Countdown Timer Target Date: 25 July 2026
+        const targetDate = new Date("July 25, 2026 08:00:00").getTime();
+        
+        setInterval(function() {
+            const now = new Date().getTime();
+            const difference = targetDate - now;
+
+            if(difference > 0) {
+                const days = Math.floor(difference / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((difference % (1000 * 60)) / 1000);
+
+                document.getElementById("days").innerText = days < 10 ? "0" + days : days;
+                document.getElementById("hours").innerText = hours < 10 ? "0" + hours : hours;
+                document.getElementById("mins").innerText = minutes < 10 ? "0" + minutes : minutes;
+                document.getElementById("secs").innerText = seconds < 10 ? "0" + seconds : seconds;
+            }
+        }, 1000);
+    </script>
+</body>
+</html>
